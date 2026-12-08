@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<meta name="description" content="Your personal AI Command Center">
+
+
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--ink:#14243a;--muted:#68778c;--line:#e3e9f1;--navy:#10233f;--blue:#2458a6;--blue2:#eaf1fc;--shadow:0 10px 30px rgba(24,45,76,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.topbar{height:68px;padding:0 max(20px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);letter-spacing:.08em;font-size:12px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--navy);color:white;font-size:20px}.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:40px;height:40px;font-size:19px;color:var(--ink)}.shell{max-width:1040px;margin:auto;padding:28px 20px 40px}.hero{background:linear-gradient(120deg,#10233f,#1d416d);color:#fff;border-radius:24px;padding:clamp(25px,5vw,52px);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:5%;top:2%;font-size:clamp(130px,24vw,250px);color:#ffffff0b;line-height:1}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:#7695c2}.hero .eyebrow{color:#b9cbe4}.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#73d6b0;margin-right:8px;box-shadow:0 0 0 4px #73d6b020}.hero h1{font-size:clamp(36px,7vw,62px);line-height:1.04;letter-spacing:-.045em;margin:20px 0 14px;position:relative;z-index:1}.hero h1 em{font-style:normal;color:#9fc2f5}.hero p{max-width:510px;color:#d0dced;margin:0 0 25px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}button{font:inherit;cursor:pointer}.primary,.secondary{border:0;border-radius:11px;padding:12px 16px;font-weight:750}.primary{background:#fff;color:#15345c}.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff42}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 42px}.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}.stats strong{display:block;font-size:21px;letter-spacing:-.03em}.stats span{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.13em}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px}.section-head h2{font-size:25px;letter-spacing:-.035em;margin:4px 0 0}.hint,.muted{color:var(--muted);font-size:12px}.search-wrap{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;color:var(--muted)}.search-wrap input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;font:inherit}.filters{display:flex;gap:8px;overflow:auto;padding:13px 0 17px;scrollbar-width:none}.filter{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}.filter.active{background:var(--navy);color:white;border-color:var(--navy)}.command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.command{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:190px}.command-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.command-icon{width:38px;height:38px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;font-size:18px}.tag{font-size:9px;color:var(--blue);font-weight:800;letter-spacing:.1em}.command h3{margin:13px 0 5px;font-size:16px}.command p{margin:0;color:var(--muted);font-size:12px;flex:1}.command-actions{display:flex;gap:7px;margin-top:15px}.small-btn{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 6px;font-size:11px;font-weight:750;color:var(--ink)}.small-btn.activate{background:var(--blue);color:white;border-color:var(--blue)}.prompt-head{margin-top:42px}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}.builder label{display:block;font-size:12px;font-weight:800;margin:13px 0 7px}.builder textarea,.builder select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}.builder-row{display:flex;align-items:center;gap:14px}.builder-row select{max-width:240px}.full{width:100%;margin-top:13px;background:var(--navy);color:#fff}.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.steps div{display:flex;gap:12px;align-items:flex-start}.steps b{color:#7391bb;font-size:12px}.steps strong,.steps small{display:block}.steps strong{font-size:13px}.steps small{font-size:11px;color:var(--muted);margin-top:3px}footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:9px;letter-spacing:.08em;margin-top:32px}#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#14243a;color:white;padding:11px 16px;border-radius:10px;font-size:12px;transition:.2s;z-index:10}#toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}
+body.dark{--bg:#0c1524;--surface:#142238;--ink:#e8eff8;--muted:#9aabc1;--line:#263a55;--blue2:#1b3557;--navy:#0b1a2e;--shadow:0 10px 30px #0002}.dark .topbar{background:var(--surface)}.dark .brand{color:var(--ink)}.dark .command,.dark .card,.dark .stats div{box-shadow:none}.dark .builder textarea,.dark .builder select{background:#0e1b2d}.dark .small-btn{color:var(--ink);background:#182b43}.dark .small-btn.activate{background:#3269b5;color:white}
+@media(max-width:620px){.shell{padding:18px 14px 30px}.topbar{padding:0 15px}.hero{border-radius:19px}.stats{margin-bottom:32px}.stats div{padding:12px}.command-grid{grid-template-columns:1fr}.command{min-height:165px}.section-head{align-items:flex-start;flex-direction:column;gap:2px}.hint{display:none}.steps{grid-template-columns:1fr}footer{flex-direction:column}.builder-row{align-items:flex-start;flex-direction:column;gap:0}.builder-row select{max-width:none}}
+
+</style>
+<title>AI Command Center</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="AI Command Center home"><span class="brand-mark">✦</span><span><b>AI COMMAND</b><small>CENTER</small></span></a>
+  <button id="themeBtn" class="icon-btn" aria-label="Toggle appearance" title="Toggle appearance">◐</button>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow"><span class="pulse"></span> PERSONAL AI WORKSPACE</div>
+    <h1>Make every prompt<br><em>work harder.</em></h1>
+    <p>Your shortcuts to clearer thinking, stronger prompts, reliable research and real execution.</p>
+    <div class="hero-actions">
+      <button class="primary" id="autoBtn">✦ Run AUTO workflow</button>
+      <button class="secondary" id="allBtn">Explore commands ↓</button>
+    </div>
+  </section>
+  <section class="stats" aria-label="Dashboard overview">
+    <div><strong id="commandCount">18</strong><span>COMMANDS</span></div>
+    <div><strong>06</strong><span>WORK MODES</span></div>
+    <div><strong>FREE</strong><span>TO START</span></div>
+  </section>
+  <section class="section-head" id="commands">
+    <div><span class="eyebrow">YOUR TOOLKIT</span><h2>Command library</h2></div>
+    <span class="hint">Choose a mode to get started</span>
+  </section>
+  <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search commands or descriptions…" autocomplete="off"></label>
+  <nav class="filters" id="filters" aria-label="Filter command categories"></nav>
+  <section id="commandGrid" class="command-grid" aria-live="polite"></section>
+  <section class="section-head prompt-head">
+    <div><span class="eyebrow">REUSABLE INSTRUCTIONS</span><h2>Prompt builder</h2></div>
+  </section>
+  <section class="builder card">
+    <p class="muted">Describe what you want to accomplish. The builder turns it into a structured prompt you can copy into ChatGPT or another AI tool.</p>
+    <label for="goal">Your objective</label>
+    <textarea id="goal" rows="3" placeholder="Example: Build a simple system to find local business clients…"></textarea>
+    <div class="builder-row">
+      <label for="depth">Detail level</label>
+      <select id="depth"><option value="practical">Practical and concise</option><option value="detailed">Detailed and comprehensive</option></select>
+    </div>
+    <button class="primary full" id="buildBtn">Generate my prompt</button>
+    <div id="resultWrap" hidden>
+      <label for="result">Your optimized prompt</label>
+      <textarea id="result" rows="10" readonly></textarea>
+      <button class="secondary full" id="copyResult">Copy optimized prompt</button>
+    </div>
+  </section>
+  <section class="section-head">
+    <div><span class="eyebrow">WORKING PRINCIPLES</span><h2>How AUTO works</h2></div>
+  </section>
+  <section class="steps card">
+    <div><b>01</b><span><strong>Understand</strong><small>Identify the real objective and success criteria.</small></span></div>
+    <div><b>02</b><span><strong>Select</strong><small>Choose the right modes, tools and workflow.</small></span></div>
+    <div><b>03</b><span><strong>Enhance</strong><small>Improve instructions and resolve ambiguity.</small></span></div>
+    <div><b>04</b><span><strong>Execute</strong><small>Produce the most complete deliverable possible.</small></span></div>
+    <div><b>05</b><span><strong>Verify</strong><small>Check accuracy, completeness and usability.</small></span></div>
+  </section>
+  <footer><span>AI COMMAND CENTER · VERSION 2.0</span><span>Built to start free. Your work, your control.</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const commands=[
+{n:"AUTO",cat:"Core",icon:"✦",desc:"Choose the right modes, improve the instructions, execute the task and quality-check the result.",prompt:"AUTO: Analyze my objective, choose the best working modes, improve my instructions if needed, and execute the task with quality control."},
+{n:"THINK",cat:"Strategy",icon:"◈",desc:"Analyze a situation, challenge assumptions and uncover opportunities.",prompt:"THINK: Analyze my situation, identify the real problem, challenge weak assumptions, and present the strongest conclusions."},
+{n:"STRATEGIZE",cat:"Strategy",icon:"♟",desc:"Compare possible approaches and recommend the most effective realistic strategy.",prompt:"STRATEGIZE: Define my objective, compare realistic approaches, assess trade-offs and recommend the best strategy."},
+{n:"PLAN",cat:"Strategy",icon:"▤",desc:"Turn an objective into prioritized steps, milestones and success criteria.",prompt:"PLAN: Convert my objective into a practical step-by-step plan with priorities, dependencies, milestones and measurable success criteria."},
+{n:"ENHANCE",cat:"Prompting",icon:"✧",desc:"Diagnose and professionally improve an existing prompt or instruction.",prompt:"ENHANCE: Diagnose my prompt, identify ambiguity and missing requirements, then rewrite it for accuracy, clarity and strong results."},
+{n:"BUILD PROMPT",cat:"Prompting",icon:"⌘",desc:"Create a structured, ready-to-use prompt from a rough idea.",prompt:"BUILD PROMPT: Turn my idea into a complete, ready-to-use prompt with role, objective, context, constraints, workflow, deliverables and quality criteria."},
+{n:"DEBUG PROMPT",cat:"Prompting",icon:"⌕",desc:"Find contradictions, unclear wording and instructions an AI cannot reliably follow.",prompt:"DEBUG PROMPT: Audit this prompt for contradictions, ambiguity, missing context and unsupported capabilities. Explain and fix the issues."},
+{n:"RESEARCH",cat:"Research",icon:"⌕",desc:"Investigate a subject using current, reliable and relevant sources.",prompt:"RESEARCH: Investigate this topic using current, reliable sources. Prioritize primary sources, cite important claims and distinguish facts from estimates."},
+{n:"COMPARE",cat:"Research",icon:"⇄",desc:"Compare options using consistent criteria, evidence and practical trade-offs.",prompt:"COMPARE: Compare these options using consistent criteria, verified information, advantages, disadvantages, costs and practical trade-offs."},
+{n:"VERIFY",cat:"Research",icon:"✓",desc:"Check claims, numbers, dates, sources and availability before relying on them.",prompt:"VERIFY: Fact-check the information, figures, dates and sources. Flag anything uncertain, outdated or unsupported."},
+{n:"EXECUTE",cat:"Execution",icon:"➜",desc:"Produce the actual requested result instead of stopping at advice.",prompt:"EXECUTE: Carry out this task and produce the most complete usable deliverable possible. Explain any remaining limitations."},
+{n:"BUILD",cat:"Execution",icon:"▦",desc:"Create an application, website, document, system or workflow.",prompt:"BUILD: Design and build the requested solution. Prioritize a working, maintainable, mobile-friendly result and provide setup and testing instructions."},
+{n:"AUTOMATE",cat:"Execution",icon:"⟳",desc:"Identify repetitive work and design a practical automation workflow.",prompt:"AUTOMATE: Map this repetitive process, identify safe automation opportunities, and design the simplest affordable workflow."},
+{n:"AUDIT",cat:"Quality",icon:"◎",desc:"Critically inspect a result, identify weaknesses and recommend corrections.",prompt:"AUDIT: Critically evaluate this result against its objective, accuracy, completeness, usability and constraints. Identify weaknesses and corrections."},
+{n:"OPTIMIZE",cat:"Quality",icon:"↗",desc:"Improve efficiency, performance, cost and quality without unnecessary complexity.",prompt:"OPTIMIZE: Improve this system for performance, efficiency, cost and reliability. Prioritize high-impact changes."},
+{n:"IMPROVE",cat:"Quality",icon:"✎",desc:"Produce a stronger version of existing work while preserving what works.",prompt:"IMPROVE: Review this work, preserve its strengths, correct its weaknesses and produce a demonstrably better version."},
+{n:"SUMMARIZE",cat:"Knowledge",icon:"≡",desc:"Extract key points, decisions, risks and actions from long material.",prompt:"SUMMARIZE: Extract the essential ideas, decisions, evidence, risks and action items. Keep important nuance and avoid unsupported conclusions."},
+{n:"TEACH",cat:"Knowledge",icon:"▱",desc:"Explain a subject progressively with examples and practical exercises.",prompt:"TEACH: Explain this subject from my current level, using clear steps, practical examples, exercises and a short knowledge check."}
+];
+const categories=["All","Core","Strategy","Prompting","Research","Execution","Quality","Knowledge"];
+let active="All";
+const grid=document.querySelector("#commandGrid"),filters=document.querySelector("#filters"),search=document.querySelector("#search");
+function toast(msg){const t=document.querySelector("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast("Command copied. Paste it into your AI chat.");}catch(e){const a=document.createElement("textarea");a.value=text;document.body.append(a);a.select();document.execCommand("copy");a.remove();toast("Command copied.");}}
+function renderFilters(){filters.innerHTML=categories.map(c=>`<button class="filter ${c===active?"active":""}" data-cat="${c}">${c}</button>`).join("");filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderFilters();renderCommands()})}
+function renderCommands(){const q=search.value.toLowerCase();const list=commands.filter(c=>(active==="All"||c.cat===active)&&(c.n.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)));grid.innerHTML=list.length?list.map((c)=>`<article class="command"><div class="command-top"><span class="command-icon">${c.icon}</span><span class="tag">${c.cat.toUpperCase()}</span></div><h3>${c.n}</h3><p>${c.desc}</p><div class="command-actions"><button class="small-btn" data-copy="${c.n}">Copy command</button><button class="small-btn activate" data-activate="${c.n}">Use in ChatGPT ↗</button></div></article>`).join(""):`<p class="muted">No commands match your search.</p>`;
+grid.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(commands.find(c=>c.n===b.dataset.copy).prompt));
+grid.querySelectorAll("[data-activate]").forEach(b=>b.onclick=()=>{const c=commands.find(c=>c.n===b.dataset.activate);copy(c.prompt);window.open("https://chatgpt.com/","_blank","noopener");toast("Copied. Paste the command into your ChatGPT conversation.");});
+}
+renderFilters();renderCommands();document.querySelector("#commandCount").textContent=commands.length;
+search.addEventListener("input",renderCommands);
+document.querySelector("#autoBtn").onclick=()=>{copy(commands[0].prompt);window.open("https://chatgpt.com/","_blank","noopener");toast("AUTO copied. Paste it into your ChatGPT conversation.");};
+document.querySelector("#allBtn").onclick=()=>document.querySelector("#commands").scrollIntoView({behavior:"smooth"});
+document.querySelector("#themeBtn").onclick=()=>document.body.classList.toggle("dark");
+document.querySelector("#buildBtn").onclick=()=>{const goal=document.querySelector("#goal").value.trim();if(!goal){toast("Add your objective first.");return;}const depth=document.querySelector("#depth").value;const prompt=`ROLE\nAct as the most relevant specialist for this task.\n\nOBJECTIVE\n${goal}\n\nCONTEXT AND CONSTRAINTS\nAsk only for information that materially changes the result. Make safe assumptions explicit. Prioritize practical, affordable and phone-friendly solutions where relevant. Do not invent facts, prices or capabilities.\n\nWORKFLOW\n1. Understand the real objective and success criteria.\n2. Identify risks, dependencies and missing information.\n3. Select the most effective approach and tools.\n4. Execute the task and produce a usable deliverable.\n5. Verify accuracy, completeness and feasibility.\n6. Give the most important next action.\n\nOUTPUT STANDARD\n${depth==="detailed"?"Provide a comprehensive, well-structured result with assumptions, alternatives, implementation details, risks and verification.":"Be clear, concise and practical. Focus on the deliverable, key assumptions and immediate next action."}\n\nQUALITY CONTROL\nDistinguish verified facts from estimates. Respect my constraints. Do not stop at generic advice when you can produce the actual result.`;document.querySelector("#result").value=prompt;document.querySelector("#resultWrap").hidden=false;};
+document.querySelector("#copyResult").onclick=()=>copy(document.querySelector("#result").value);
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+
+</script>
+</body>
+</html>
